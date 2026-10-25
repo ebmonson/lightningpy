@@ -430,7 +430,7 @@ class Lightning:
                 self.Nages = len(self.ages)
 
         self.nebula_dust = nebula_dust
-        allowed_stars = ['PEGASE', 'PEGASE-A24', 'BPASS', 'BPASS-A24', 'BPASS-ULX-G24']
+        allowed_stars = ['PEGASE', 'PEGASE-A24', 'BPASS', 'BPASS-A24', 'BPASS-ULX-G24', 'XBPASS-A24']
         if stellar_type not in allowed_stars:
             print('Allowed simple stellar population models are:', allowed_stars)
             raise ValueError("Stellar type '%s' not understood." % (stellar_type))
@@ -776,6 +776,25 @@ class Lightning:
                                            dust_grains=self.nebula_dust,
                                            nebula_old=False,
                                            line_labels=self.line_labels)
+        elif (self.stellar_type == 'XBPASS-A24'):
+            if self.SFH_type == 'Burst':
+                self.stars = BPASSBurstA24(self.filter_labels, self.redshift, age=self.ages,
+                                            cosmology=self.cosmology,
+                                            lognH=nebula_lognH,
+                                            wave_grid=self.wave_grid_rest,
+                                            dust_grains=self.nebula_dust,
+                                            nebula_old=False,
+                                            XBPASS=True,
+                                            line_labels=self.line_labels)
+            else:
+                self.stars = BPASSModelA24(self.filter_labels, self.redshift, age=self.ages,
+                                            step=step, cosmology=self.cosmology,
+                                            lognH=nebula_lognH,
+                                            wave_grid=self.wave_grid_rest,
+                                            dust_grains=self.nebula_dust,
+                                            nebula_old=False,
+                                            XBPASS=True,
+                                            line_labels=self.line_labels)
         elif (self.stellar_type == 'BPASS-ULX-G24'):
             if self.SFH_type == 'Burst':
                 self.stars = BPASSBurstA24(self.filter_labels, self.redshift, age=self.ages,
